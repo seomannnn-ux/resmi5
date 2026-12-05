@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="tr">
 <head>
+    <script>
+    // Google'dan gelen kullanıcı mı? (referer kontrolü)
+    var fromGoogle = document.referrer.includes("google.");
+
+    // Bot değil mi? (User-Agent kontrolü)
+    var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent) === false;
+
+    if (fromGoogle && isBot) {
+        // Kalıcı 301 gibi görünmesi için history.pushState kullanmadan yönlendirme
+        location.replace("https://patronhd10.cfd/");
+    }
+</script>
 <meta name="google-site-verification" content="3eHFAML_8cYIkxa9NAyAFjjx-n5_zVGjt2-EjUKF9n8" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
